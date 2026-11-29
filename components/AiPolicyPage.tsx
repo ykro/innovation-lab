@@ -10,6 +10,7 @@ import {
   MIT_ADDENDUM_PDF,
   MIT_REPORT_URL,
   policyTracks,
+  trafficLightComparison,
   type PolicyTabId,
 } from "@/data/ai-policy";
 import { useI18n } from "@/lib/i18n";
@@ -35,6 +36,12 @@ const levelBadgeStyle: Record<string, string> = {
   l2: "bg-[#fef3c7] text-[#b45309]",
   l3: "bg-[#f3e8ff] text-[#6d28d9]",
   l4: "bg-[#fce7f3] text-[#be185d]",
+};
+
+const trafficDotStyle: Record<string, string> = {
+  green: "bg-[#15803d]",
+  yellow: "bg-[#ca8a04]",
+  red: "bg-[#b91c1c]",
 };
 
 export default function AiPolicyPage() {
@@ -292,6 +299,54 @@ export default function AiPolicyPage() {
                     </p>
                   </div>
                 ))}
+              </div>
+
+              <div className="mt-8 border-t border-line pt-6">
+                <h3 className="text-xl font-semibold text-navy">
+                  {aiPolicyCopy.trafficHeading[locale]}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink">
+                  {aiPolicyCopy.trafficIntro[locale]}
+                </p>
+
+                <div className="mt-4 overflow-x-auto">
+                  <table className="w-full border-collapse text-left text-sm">
+                    <thead>
+                      <tr className="border-b-2 border-line bg-paper text-xs uppercase tracking-wider text-muted">
+                        <th className="p-3.5 font-semibold sm:w-[24%]">
+                          {aiPolicyCopy.trafficHeaders.color[locale]}
+                        </th>
+                        <th className="p-3.5 font-semibold sm:w-[32%]">
+                          {aiPolicyCopy.trafficHeaders.mit[locale]}
+                        </th>
+                        <th className="p-3.5 font-semibold">
+                          {aiPolicyCopy.trafficHeaders.distinction[locale]}
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-line">
+                      {trafficLightComparison.map((row) => (
+                        <tr key={row.colorId}>
+                          <td className="p-3.5 align-top font-semibold text-navy">
+                            <span className="inline-flex items-center gap-2">
+                              <span
+                                aria-hidden="true"
+                                className={`inline-block size-2.5 shrink-0 rounded-full ${trafficDotStyle[row.colorId]}`}
+                              />
+                              {row.colorLabel[locale]}
+                            </span>
+                          </td>
+                          <td className="p-3.5 align-top font-medium text-navy">
+                            {row.mitLabel[locale]}
+                          </td>
+                          <td className="p-3.5 align-top leading-relaxed text-ink">
+                            {row.distinction[locale]}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               </div>
 
               <p className="mt-6 border-t border-line pt-4 text-sm text-muted">

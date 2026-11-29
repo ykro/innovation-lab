@@ -109,7 +109,66 @@ export const aiPolicyCopy = {
     es: "Referencia — Report of MIT's Ad Hoc Committee on AI Use in Teaching, Learning, and Research Training (13 de agosto de 2026)",
     en: "Reference — Report of MIT's Ad Hoc Committee on AI Use in Teaching, Learning, and Research Training (August 13, 2026)",
   },
+  trafficHeading: {
+    es: "Equivalencia con el semáforo (verde, amarillo y rojo)",
+    en: "Comparison with the 3-color traffic light (green, yellow, red)",
+  },
+  trafficIntro: {
+    es: "Si prefieres pensar en un semáforo tradicional de tres colores, esta tabla muestra cómo se traduce cada color al marco de MIT. La clave está en el verde, que MIT divide en dos niveles para distinguir cuándo usar IA es opcional (Nivel 1) y cuándo integrarla al flujo es parte de lo que se practica y evalúa (Nivel 3).",
+    en: "If you prefer a classic three-color traffic light, this table maps each color to MIT's four levels. MIT splits green into two distinct levels to separate optional AI use (Level 1) from workflow-integrated AI use where directing and auditing agents is part of what is practiced (Level 3).",
+  },
+  trafficHeaders: {
+    color: { es: "Semáforo tradicional", en: "Traditional traffic light" },
+    mit: { es: "Equivalencia en MIT", en: "MIT framework equivalent" },
+    distinction: { es: "Qué distingue", en: "Key distinction" },
+  },
 };
+
+export interface TrafficLightRow {
+  colorId: "green" | "yellow" | "red";
+  colorLabel: LocalizedText;
+  mitLabel: LocalizedText;
+  distinction: LocalizedText;
+}
+
+export const trafficLightComparison: TrafficLightRow[] = [
+  {
+    colorId: "green",
+    colorLabel: { es: "Verde · Permitido", en: "Green · Permitted" },
+    mitLabel: {
+      es: "Nivel 1 (libre) y Nivel 3 (esperado e integrado al flujo)",
+      en: "Level 1 (open) and Level 3 (expected & workflow-integrated)",
+    },
+    distinction: {
+      es: "MIT separa el verde en dos: en el Nivel 1 el estudiante decide si usa IA; en el Nivel 3 se espera que la integre al workflow para practicar cómo dirigir y auditar agentes.",
+      en: "MIT splits green in two: at Level 1 using AI is optional; at Level 3 integrating AI into the workflow is expected so students practice directing and auditing agents.",
+    },
+  },
+  {
+    colorId: "yellow",
+    colorLabel: { es: "Amarillo · Con límites", en: "Yellow · Bounded" },
+    mitLabel: {
+      es: "Nivel 2 (herramienta de apoyo)",
+      en: "Level 2 (support tool)",
+    },
+    distinction: {
+      es: "Sirve para comprender conceptos, depurar o agilizar boilerplate cuando ya dominas la base, sin producir la solución completa.",
+      en: "Useful for studying concepts, debugging, or scaffolding boilerplate once fundamentals are solid, without producing the complete solution.",
+    },
+  },
+  {
+    colorId: "red",
+    colorLabel: { es: "Rojo · Sin IA", en: "Red · No AI" },
+    mitLabel: {
+      es: "Nivel 4 (prohibido)",
+      en: "Level 4 (prohibited)",
+    },
+    distinction: {
+      es: "Exámenes, defensas orales presenciales, entrevistas de campo con personas y manejo de credenciales.",
+      en: "Exams, in-person oral defenses, field interviews with people, and credential handling.",
+    },
+  },
+];
 
 export const aiPolicyPillars: PolicyPillar[] = [
   {
@@ -126,7 +185,7 @@ export const aiPolicyPillars: PolicyPillar[] = [
   },
   {
     number: "02",
-    title: { es: "Verificación obligatoria", en: "Mandatory verification" },
+    title: { es: "Verificación técnica", en: "Technical verification" },
     summary: {
       es: "Contrasta salidas con documentación oficial, valida paquetes contra slopsquatting y evita métodos deprecated.",
       en: "Cross-check outputs with official docs, validate packages against slopsquatting, and avoid deprecated APIs.",
@@ -203,15 +262,15 @@ export const aiPolicyLevels: PolicyLevel[] = [
   },
   {
     id: "l3",
-    tag: { es: "Nivel 3 · Uso obligatorio", en: "Level 3 · Required workflow" },
-    title: { es: "Workflow requerido con IA", en: "Required AI workflow" },
+    tag: { es: "Nivel 3 · Uso esperado (integrado al flujo)", en: "Level 3 · Expected (workflow-integrated)" },
+    title: { es: "Workflow integrado con IA", en: "AI-integrated workflow" },
     quote: {
-      es: "«Es obligatorio utilizar herramientas de IA generativa siguiendo el workflow especificado en la actividad.»",
-      en: "“Using generative AI tools under the workflow specified by the activity is required.”",
+      es: "«Se espera que integres herramientas de IA generativa como parte del workflow definido para la actividad.»",
+      en: "“Integrating generative AI tools into the activity's workflow is expected.”",
     },
     note: {
-      es: "Entrena cómo dirigir agentes, auditar salidas y corregir alucinaciones. Toda práctica obligatoria puede completarse con herramientas gratuitas, créditos o modelos provistos.",
-      en: "Trains directing agents, auditing outputs, and fixing hallucinations. Every required practice can be completed with free tiers, class credits, or Lab-provided tools.",
+      es: "Entrena cómo dirigir agentes, auditar salidas y corregir alucinaciones. Toda práctica de Nivel 3 puede completarse con herramientas gratuitas, créditos o modelos provistos.",
+      en: "Trains directing agents, auditing outputs, and fixing hallucinations. Every Level 3 practice can be completed with free tiers, class credits, or Lab-provided tools.",
     },
   },
   {
@@ -280,7 +339,7 @@ export const policyTracks: PolicyTrack[] = [
           en: "Prototypes, AI agents, automation, and hardware integration",
         },
         levelId: "l3",
-        levelBadge: { es: "Nivel 3 · Obligatorio", en: "Level 3 · Required" },
+        levelBadge: { es: "Nivel 3 · Esperado", en: "Level 3 · Expected" },
         application: {
           es: "Operamos por defecto en modo AI-Native con commits incrementales, pruebas que validen comportamiento del sistema y capa determinista de seguridad con kill switch físico cuando hay actuadores o robótica.",
           en: "Default AI-Native workflow with incremental commits, behavioral tests, and a deterministic safety layer plus physical kill switch whenever actuators or robotics are involved.",
@@ -364,8 +423,8 @@ export const policyTracks: PolicyTrack[] = [
         en: "Before opening a chat or agent, spend a few minutes sketching your data model, state flow, and components from scratch. Use AI freely to unblock errors, explain complex concepts, compare architectures, scaffold boilerplate once you master the fundamentals, or build behavioral test suites. Pause when facing the core logic of a brand-new topic you have not attempted yourself, or when an agent produces tautological tests that only assert mock stubs.",
       },
       {
-        es: "Para que este trato funcione sin recurrir jamás a detectores automáticos de IA, aplicamos reglas concretas y verificables. Primero, toda práctica obligatoria de Nivel 3 puede completarse con herramientas gratuitas o créditos provistos en clase, sin exigir suscripciones pagadas. Segundo, el repositorio debe mostrar un historial progresivo y coherente de commits y pull requests donde se vea cómo evolucionó el trabajo de cada persona; un proyecto que aparece de golpe en un único commit masivo la noche anterior invalida la defensa.",
-        en: "To keep expectations fair without automated AI detectors, every required Level 3 practice can be completed using free tiers or class-provided credits, with no paid subscriptions required. Repositories must also show progressive, coherent commits and pull requests; a single massive last-minute commit invalidates the defense.",
+        es: "Para que este trato funcione sin recurrir jamás a detectores automáticos de IA, aplicamos reglas concretas y verificables. Primero, toda práctica de Nivel 3 (uso esperado e integrado al flujo) puede completarse con herramientas gratuitas o créditos provistos en clase, sin exigir suscripciones pagadas. Segundo, el repositorio debe mostrar un historial progresivo y coherente de commits y pull requests donde se vea cómo evolucionó el trabajo de cada persona; un proyecto que aparece de golpe en un único commit masivo la noche anterior invalida la defensa.",
+        en: "To keep expectations fair without automated AI detectors, every Level 3 practice (expected, workflow-integrated use) can be completed using free tiers or class-provided credits, with no paid subscriptions required. Repositories must also show progressive, coherent commits and pull requests; a single massive last-minute commit invalidates the defense.",
       },
       {
         es: "Tercero, toda entrega se valida conversando en persona mediante una doble vía de defensa oral. Los auxiliares revisan hitos y laboratorios, y además realizo evaluaciones orales independientes directamente conmigo —en cierres de proyecto, por muestreo o cuando los auxiliares reportan dudas— haciendo preguntas puntuales sobre decisiones técnicas, flujo hacia el API y funcionamiento interno del código. En proyectos en grupo la nota de defensa es 100 % individual sobre el sistema completo; cualquier integrante debe poder defender cualquier parte de la arquitectura sin excusarse en qué módulo programó otro compañero. No poder explicar el código o las decisiones entregadas implica nota cero en esa evaluación.",
@@ -396,7 +455,7 @@ export const policyTracks: PolicyTrack[] = [
           en: "AI-assisted engineering, testing, and refactoring labs",
         },
         levelId: "l3",
-        levelBadge: { es: "Nivel 3 · Obligatorio", en: "Level 3 · Required" },
+        levelBadge: { es: "Nivel 3 · Esperado", en: "Level 3 · Expected" },
         application: {
           es: "Dirigir agentes con contexto, detectar paquetes alucinados o código deprecated, descartar tests tautológicos y cuidar secretos. Siempre completable con herramientas gratuitas o créditos de clase.",
           en: "Directing agents with context, catching hallucinated packages or deprecated APIs, discarding tautological tests, and protecting secrets. Always completable with free tools or class credits.",
@@ -468,8 +527,8 @@ export const policyTracks: PolicyTrack[] = [
         en: "With coding agents, the baseline of what an engineer can build in a few weeks rises sharply, and our bar rises with it. Beyond greenfield systems through deploy, PDDS uses AI for software archaeology on legacy monoliths, stepping into the role of a Staff Engineer tasked with understanding, stabilizing, securing, and modernizing an existing system.",
       },
       {
-        es: "En ese proceso los agentes ayudan a levantar mapas de contexto DDD, diagramas de arquitectura y brechas funcionales trazables a archivos y números de línea exactos dentro del código fuente. También apoyan al configurar pipelines en GitHub Actions que midan complejidad ciclomática y cobertura de pruebas en cada pull request para priorizar hotspots de deuda técnica con patrones como Strangler Fig. Y en la capa de DevSecOps aceleran la generación del SBOM, el escaneo y parcheo de vulnerabilidades críticas y las pruebas de rendimiento con benchmarks comparativos. Toda práctica obligatoria de Nivel 3 puede completarse con herramientas gratuitas o créditos provistos en el curso, sin exigir suscripciones pagadas.",
-        en: "Agents assist in reverse-engineering DDD context maps and functional gaps traceable to exact files and line numbers, setting up GitHub Actions pipelines for cyclomatic complexity and coverage to prioritize technical-debt hotspots (such as Strangler Fig), and hardening DevSecOps with SBOM generation, vulnerability patching, and comparative benchmarks. Every required Level 3 activity can be completed with free tools or course-provided credits.",
+        es: "En ese proceso los agentes ayudan a levantar mapas de contexto DDD, diagramas de arquitectura y brechas funcionales trazables a archivos y números de línea exactos dentro del código fuente. También apoyan al configurar pipelines en GitHub Actions que midan complejidad ciclomática y cobertura de pruebas en cada pull request para priorizar hotspots de deuda técnica con patrones como Strangler Fig. Y en la capa de DevSecOps aceleran la generación del SBOM, el escaneo y parcheo de vulnerabilidades críticas y las pruebas de rendimiento con benchmarks comparativos. Toda práctica de Nivel 3 (uso esperado e integrado al flujo) puede completarse con herramientas gratuitas o créditos provistos en el curso, sin exigir suscripciones pagadas.",
+        en: "Agents assist in reverse-engineering DDD context maps and functional gaps traceable to exact files and line numbers, setting up GitHub Actions pipelines for cyclomatic complexity and coverage to prioritize technical-debt hotspots (such as Strangler Fig), and hardening DevSecOps with SBOM generation, vulnerability patching, and comparative benchmarks. Every Level 3 practice (expected, workflow-integrated use) can be completed with free tools or course-provided credits.",
       },
       {
         es: "Evaluamos el criterio técnico directamente en el repositorio y en persona, sin detectores automáticos. En el repositorio exigimos commits y pull requests incrementales y rechazamos entregas de un solo commit masivo o suites de pruebas tautológicas que solo prueban mocks para inflar la cobertura en CI sin validar invariantes del dominio ni regresiones del sistema legacy. En exámenes sin asistencia y en las defensas orales —con auxiliares o directamente con el catedrático— la exigencia en trabajos grupales es individual sobre todo el repositorio. Cualquier integrante debe poder defender cualquier ADR, mapa de contexto, parche de seguridad o decisión de trade-offs; no poder explicar el código o la arquitectura entregada implica nota cero en esa evaluación.",
@@ -500,7 +559,7 @@ export const policyTracks: PolicyTrack[] = [
           en: "Legacy software archaeology, technical debt, and DevSecOps",
         },
         levelId: "l3",
-        levelBadge: { es: "Nivel 3 · Obligatorio", en: "Level 3 · Required" },
+        levelBadge: { es: "Nivel 3 · Esperado", en: "Level 3 · Expected" },
         application: {
           es: "Uso de agentes para mapas de contexto DDD trazables a archivo y línea exacta, detección de hotspots por complejidad ciclomática, SBOM, parcheo de vulnerabilidades y benchmarks.",
           en: "Agent-assisted DDD context maps traceable to exact file and line, cyclomatic-complexity hotspot detection, SBOM generation, vulnerability patching, and benchmarks.",
@@ -564,16 +623,16 @@ export const policyTracks: PolicyTrack[] = [
     },
     protocolParagraphs: [
       {
-        es: "Para quien está creando un producto o una empresa de base tecnológica, la IA cambia por completo la velocidad de ejecución. Lo que antes se quedaba en una presentación de diapositivas hoy se convierte en un prototipo funcional navegable (MVP) en producción en pocos días. Toda actividad obligatoria de Nivel 3 en PEIT puede completarse con herramientas gratuitas o créditos provistos en clase, sin exigir suscripciones pagadas.",
-        en: "For founders building a technology venture, AI transforms execution speed: ideas that used to stop at a slide deck can ship as a live, interactive MVP in days. Every required Level 3 activity in PEIT can be completed with free tools or class-provided credits, with no paid subscriptions required.",
+        es: "Para quien está creando un producto o una empresa de base tecnológica, la IA cambia por completo la velocidad de ejecución. Lo que antes se quedaba en una presentación de diapositivas hoy se convierte en un prototipo funcional navegable (MVP) en producción en pocos días. Toda actividad de Nivel 3 (uso esperado e integrado al flujo) en PEIT puede completarse con herramientas gratuitas o créditos provistos en clase, sin exigir suscripciones pagadas.",
+        en: "For founders building a technology venture, AI transforms execution speed: ideas that used to stop at a slide deck can ship as a live, interactive MVP in days. Every Level 3 activity (expected, workflow-integrated use) in PEIT can be completed with free tools or class-provided credits, with no paid subscriptions required.",
       },
       {
         es: "Esa misma facilidad trae el riesgo más grande para un emprendedor en esta etapa, usar un modelo de lenguaje para simular el mercado y convencerse a sí mismo de que la idea funciona sin haber salido a la calle. Un chatbot ayuda mucho a construir el MVP, ordenar el pitch, modelar escenarios o encontrar patrones en notas de entrevistas que ya hiciste —anonimizando siempre primero nombres propios, empresas y datos personales de los entrevistados antes de subir cualquier transcripción al prompt—. Pero un chatbot jamás te va a comprar tu producto ni padece el problema que quieres resolver.",
         en: "That same speed brings the biggest founder trap: asking a chatbot to simulate the market instead of talking to customers. Models are great for building MVPs, structuring a pitch, or finding patterns in interview notes you already conducted —always anonymizing names, companies, and personal details before pasting transcripts— yet a chatbot will never buy your product or experience the problem firsthand.",
       },
       {
-        es: "Por eso en PEIT trazamos una frontera nítida. Impulsamos el uso libre y obligatorio de IA (Niveles 1 y 3) para construir el MVP, hacer deploy, automatizar flujos e iterar la propuesta de valor —verificando siempre que las licencias de los modelos, librerías y datasets utilizados permitan uso comercial—; y prohibimos de forma estricta (Nivel 4) usar IA para simular entrevistas de descubrimiento de clientes, fabricar respuestas de encuestas o presentar cifras de mercado (TAM, SAM, SOM) sin comprobar su fuente primaria.",
-        en: "We therefore draw a sharp line in PEIT: open and required AI use (Levels 1 and 3) for MVP building, deployment, workflow automation, and iteration —always verifying commercial-use licenses for models, libraries, and datasets— paired with a strict ban (Level 4) on simulated customer interviews, fabricated survey responses, or unverified TAM/SAM/SOM figures.",
+        es: "Por eso en PEIT trazamos una frontera nítida. Impulsamos el uso libre y el uso esperado integrado al flujo (Niveles 1 y 3) para construir el MVP, hacer deploy, automatizar flujos e iterar la propuesta de valor —verificando siempre que las licencias de los modelos, librerías y datasets utilizados permitan uso comercial—; y prohibimos de forma estricta (Nivel 4) usar IA para simular entrevistas de descubrimiento de clientes, fabricar respuestas de encuestas o presentar cifras de mercado (TAM, SAM, SOM) sin comprobar su fuente primaria.",
+        en: "We therefore draw a sharp line in PEIT: open and workflow-integrated AI use (Levels 1 and 3) for MVP building, deployment, workflow automation, and iteration —always verifying commercial-use licenses for models, libraries, and datasets— paired with a strict ban (Level 4) on simulated customer interviews, fabricated survey responses, or unverified TAM/SAM/SOM figures.",
       },
       {
         es: "Además, cuando el MVP integra modelos generativos o agentes dentro del producto, exigimos rigor sobre el costo de operarlo. Muchos proyectos parecen rentables en papel porque ignoran cuánto cuesta cada llamada al API en producción. En PEIT todo modelo de negocio que use IA debe desglosar en sus unit economics el costo de inferencia por usuario activo y por transacción —tokens de entrada y salida, llamadas a APIs externas, cómputo y almacenamiento— junto con límites de cuota (rate limits) y alertas de presupuesto antes del deploy.",

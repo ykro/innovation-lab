@@ -8,6 +8,11 @@ const nextConfig: NextConfig = {
         destination: "/proyectos/escudo-agentic-web",
         permanent: true,
       },
+      {
+        source: "/proyectos/cartel-luz",
+        destination: "/proyectos/monolyto",
+        permanent: true,
+      },
     ];
   },
 };

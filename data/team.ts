@@ -247,8 +247,8 @@ export const team: TeamMember[] = [
     },
     photo: "/images/staff/ivan-rojas.png",
     bio: {
-      es: "Estudiante de ingeniería enfocado en diseño mecánico y mejora de máquinas. Desarrolla sistemas de transmisión, cajas de cambios impresas en 3D y mecanismos para los robots del laboratorio.",
-      en: "Engineering student focused on mechanical design and machine improvement. Builds transmission systems, 3D-printed gearboxes, and robotic mechanisms.",
+      es: "Estudiante de ingeniería enfocado en diseño mecánico, mejora de máquinas e integración de robots. Trabaja en el cuadrúpedo Mini Pupper 2, el hexacóptero, la mano robótica articulada, Monolyto y el robot hexápodo del laboratorio.",
+      en: "Engineering student focused on mechanical design, machine improvement, and robot integration. Works on the Mini Pupper 2 quadruped, the hexacopter, the articulated robotic hand, Monolyto, and the Lab's hexapod robot.",
     },
     linkedin: "https://gt.linkedin.com/in/ivan-rojas-96a588258",
   },
