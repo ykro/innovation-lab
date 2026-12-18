@@ -402,8 +402,8 @@ export const volunteerTracks: VolunteerTrack[] = [
   {
     id: "makers",
     title: {
-      es: "Más Makers",
-      en: "More Makers",
+      es: "Makers",
+      en: "Makers",
     },
     description: {
       es: "Electrónica, mecatrónica, robótica móvil con ROS 2, diseño de PCB e impresión 3D para demostraciones físicas.",
@@ -528,8 +528,8 @@ export const labTimeline: TimelineMilestone[] = [
   {
     year: "2015–2018",
     text: {
-      es: "Construcción del humanoide impreso en 3D Leonardo GreenMoov, drones controlados por gestos, diagnóstico automotriz OBD-II, hexápodos y redes neuronales de visión.",
-      en: "Built the 3D-printed Leonardo GreenMoov humanoid, gesture-controlled drones, OBD-II vehicle diagnostics, hexapods, and early neural vision apps.",
+      es: "Prototipos de telepresencia con Oculus Eyes en cabeza humanoide impresa en 3D, drones controlados por gestos, diagnóstico automotriz OBD-II, hexápodos y redes neuronales de visión.",
+      en: "Telepresence prototypes with Oculus Eyes on a 3D-printed humanoid head, gesture-controlled drones, OBD-II vehicle diagnostics, hexapods, and early neural vision apps.",
     },
   },
   {

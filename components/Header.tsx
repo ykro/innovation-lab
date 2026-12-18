@@ -13,7 +13,7 @@ const navItems = [
   { key: "team", href: "/#equipo" },
   { key: "events", href: "/#eventos" },
   { key: "volunteers", href: "/#voluntariado" },
-  { key: "history", href: "/#historia" },
+  { key: "history", href: "/historia" },
 ];
 
 export default function Header() {

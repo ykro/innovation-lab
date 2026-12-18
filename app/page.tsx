@@ -1,5 +1,4 @@
 import FeaturedProjects from "@/components/FeaturedProjects";
-import History from "@/components/History";
 import LabClubs from "@/components/LabClubs";
 import LegacyProjectLinks from "@/components/LegacyProjectLinks";
 import MajorEvents from "@/components/MajorEvents";
@@ -20,7 +19,6 @@ export default function Home() {
       <LabClubs />
       <Team />
       <VolunteerRequest />
-      <History />
       <Social />
     </main>
   );
