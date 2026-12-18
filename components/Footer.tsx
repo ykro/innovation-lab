@@ -14,6 +14,9 @@ export default function Footer() {
           <p className="mt-1">{t("footer.affiliation")}</p>
         </div>
         <div className="flex flex-wrap items-center gap-6">
+          <Link href="/historia" className="text-link text-sm">
+            {t("nav.history")}
+          </Link>
           <Link href="/politica-ia" className="text-link text-sm">
             {t("nav.aiPolicy")}
           </Link>

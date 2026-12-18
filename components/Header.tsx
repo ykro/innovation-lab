@@ -10,10 +10,8 @@ const navItems = [
   { key: "research", href: "/research" },
   { key: "workLines", href: "/#lineas" },
   { key: "aiPolicy", href: "/politica-ia" },
-  { key: "team", href: "/#equipo" },
   { key: "events", href: "/#eventos" },
   { key: "volunteers", href: "/#voluntariado" },
-  { key: "history", href: "/historia" },
 ];
 
 export default function Header() {
