@@ -49,7 +49,13 @@ export default function ProjectTile({
               alt=""
               fill
               sizes={prominent ? "(min-width: 1200px) 660px, (min-width: 1024px) 56vw, (min-width: 640px) 52vw, 100vw" : "(min-width: 1200px) 365px, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, 100vw"}
-              className="object-contain"
+              className={
+                prominent ||
+                project.category === "physical_ai" ||
+                project.category === "iot_hardware"
+                  ? "object-contain"
+                  : "object-cover object-top"
+              }
               preload={preload}
             />
           </div>

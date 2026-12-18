@@ -17,6 +17,12 @@ const eventIcons: Record<LabEvent["id"], ReactNode> = {
       <path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   ),
+  "fit-ai": (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="size-6">
+      <rect x="4" y="4" width="16" height="16" rx="2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M9 9h6v6H9zM9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  ),
   "google-io": (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="size-6">
       <path d="M5 6v12M9.5 18l4-12" strokeLinecap="round" strokeLinejoin="round" />
@@ -31,6 +37,17 @@ const eventIcons: Record<LabEvent["id"], ReactNode> = {
   ),
 };
 
+const contentChannels = [
+  { name: "Instagram", url: "https://www.instagram.com/innovationlabug/" },
+  {
+    name: "YouTube",
+    url: "https://www.youtube.com/channel/UC1_c36qbHQRF7TCLaMkGD_A",
+  },
+  { name: "Facebook", url: "https://www.facebook.com/InnovationLabUG" },
+  { name: "X", url: "https://x.com/InnovationLabUG" },
+  { name: "Linktree", url: "https://linktr.ee/innovationlabug" },
+];
+
 export default function MajorEvents() {
   const { t, locale } = useI18n();
 
@@ -44,8 +61,9 @@ export default function MajorEvents() {
         <h2 id="events-title" className="section-title">
           {t("events.title")}
         </h2>
+        <p className="intro mt-4">{t("events.communityNote")}</p>
 
-        <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {majorEvents.map((event) => (
             <li key={event.id} className="flex min-w-0">
               <Link
@@ -81,6 +99,36 @@ export default function MajorEvents() {
             </li>
           ))}
         </ul>
+
+        <div className="mt-10 border-t border-line pt-8 lg:grid lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-start lg:gap-12">
+          <div>
+            <h3 className="text-xl font-semibold text-navy">
+              {t("events.contentTitle")}
+            </h3>
+            <p className="mt-2 max-w-[65ch] text-base leading-relaxed text-ink">
+              {t("events.contentDescription")}
+            </p>
+          </div>
+          <nav
+            aria-label={t("events.contentChannelsLabel")}
+            className="mt-4 lg:mt-0 lg:justify-self-end"
+          >
+            <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+              {contentChannels.map(({ name, url }) => (
+                <li key={name}>
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-link inline-flex min-h-11 items-center"
+                  >
+                    {name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
       </div>
     </section>
   );

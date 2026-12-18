@@ -4,6 +4,7 @@
     "primary": "Navegación principal",
     "menu": "Menú",
     "projects": "Proyectos",
+    "research": "Investigación",
     "workLines": "Líneas de trabajo",
     "aiPolicy": "Política de IA",
     "team": "Equipo",
@@ -16,7 +17,7 @@
     "experiment": "Experimento",
     "title": "Laboratorio de Innovación",
     "catalogTitle": "Proyectos",
-    "subtitle": "Investigación aplicada y prototipos de robótica, electrónica, software e inteligencia artificial construidos por nuestro equipo de investigadores, makers y voluntarios.",
+    "subtitle": "Desde 2012 construimos prototipos funcionales de IA, robótica y software en Universidad Galileo, con más de 50 proyectos abiertos, publicaciones en arXiv y Zenodo y eventos para la comunidad tecnológica.",
     "catalogCta": "Explorar proyectos",
     "viewProject": "Ver proyecto",
     "area": "Línea de trabajo",
@@ -57,6 +58,12 @@
     "searchPlaceholder": "Nombre, integrante, tema o tecnología",
     "filtered": "Se actualizaron los resultados."
   },
+  "researchHome": {
+    "title": "Investigación aplicada",
+    "subtitle": "Publicamos estudios reproducibles en interpretabilidad de modelos de pesos abiertos, lenguas de bajos recursos y educación en ingeniería en la nube.",
+    "cta": "Ver investigación y preprints",
+    "artifactsLabel": "Publicaciones y repositorios abiertos"
+  },
   "workLines": {
     "title": "Líneas de trabajo activas",
     "exploreLine": "Ver proyectos de esta línea",
@@ -65,11 +72,19 @@
   },
   "team": {
     "title": "Equipo",
+    "filterLabel": "Filtrar integrantes del equipo",
+    "tabCore": "Equipo base",
+    "tabVolunteers": "Voluntarios",
+    "tabAll": "Todos",
     "profile": "Ver perfil y proyectos",
     "projects": "Proyectos en el Lab"
   },
   "events": {
     "title": "Eventos principales",
+    "communityNote": "Organizamos ediciones anuales con una asistencia típica cercana a 200 personas y ponentes internacionales en cada evento, coorganizamos el track de IA del FIT con el Lab Turing y recibimos a comunidades tecnológicas locales como espacio de extensión universitaria.",
+    "contentTitle": "Generación de contenido y difusión",
+    "contentDescription": "El equipo produce materiales audiovisuales y gráficos para difundir eventos, carreras, proyectos y programas académicos de la universidad en nuestras redes sociales.",
+    "contentChannelsLabel": "Redes sociales del laboratorio",
     "details": "Ver evento",
     "editions": "Ediciones",
     "editionLink": "volver a Eventos principales en la portada",
@@ -108,11 +123,32 @@
   "social": {
     "title": "Colabora con el Lab",
     "description": "Si tienes una pregunta de investigación, un problema técnico o una idea de prototipo, escríbenos para explorar cómo trabajar juntos.",
+    "directEmail": "Correo directo:",
     "links": "Redes y repositorios",
     "githubLab": "GitHub del Lab",
     "action": "Proponer una colaboración",
     "volunteer": "Postular al voluntariado",
-    "volunteerSubject": "Postulación de voluntariado — Laboratorio de Innovación"
+    "volunteerSubject": "Postulación de voluntariado — Laboratorio de Innovación",
+    "paths": {
+      "industry": {
+        "title": "Empresas e industria",
+        "description": "Prototipos exploratorios con IA, validación técnica de arquitectura y participación en eventos de la facultad.",
+        "cta": "Escribir sobre colaboración empresarial",
+        "subject": "Colaboración empresarial — Innovation Lab"
+      },
+      "schools": {
+        "title": "Colegios y visitas",
+        "description": "Demostraciones en vivo de robótica, inteligencia artificial y talleres prácticos para estudiantes de diversificado.",
+        "cta": "Solicitar demostración o visita",
+        "subject": "Visita o demostración en colegio — Innovation Lab"
+      },
+      "research": {
+        "title": "Investigación y academia",
+        "description": "Estudios conjuntos en modelos abiertos, educación en ingeniería y vinculación con otros laboratorios.",
+        "cta": "Proponer proyecto de investigación",
+        "subject": "Colaboración de investigación — Innovation Lab"
+      }
+    }
   },
   "footer": {
     "affiliation": "Facultad de Ingeniería de Sistemas, Informática y Ciencias de la Computación (FISICC)"

@@ -45,14 +45,14 @@ export interface LabCoverage {
 }
 
 export interface LabEvent {
-  id: "iwd" | "ai-dev" | "google-io" | "devfest";
+  id: "iwd" | "ai-dev" | "fit-ai" | "google-io" | "devfest";
   name: { es: string; en: string };
   description: { es: string; en: string };
   photo?: LabPhoto;
   overview: { es: string; en: string };
   audience: { es: string; en: string };
   topics: { es: string; en: string }[];
-  coverage: LabCoverage;
+  coverage?: LabCoverage;
 }
 
 export const workLines: WorkLine[] = [
@@ -212,6 +212,30 @@ export const majorEvents: LabEvent[] = [
         en: "AI Dev After Office participants at Universidad Galileo, 2026.",
       },
     },
+  },
+  {
+    id: "fit-ai",
+    name: {
+      es: "Track de IA del FIT",
+      en: "FIT AI Track",
+    },
+    description: {
+      es: "Organización del track de inteligencia artificial del Foro de Innovación Tecnológica (FIT) en conjunto con el Lab Turing, con charlas técnicas y demostraciones aplicadas.",
+      en: "Co-organization of the Artificial Intelligence track at the Technological Innovation Forum (FIT) alongside Lab Turing, featuring technical talks and applied demos.",
+    },
+    overview: {
+      es: "El laboratorio coordina junto al Lab Turing la agenda de inteligencia artificial dentro del FIT, conectando investigación aplicada, desarrollo de software y proyectos universitarios con la comunidad tecnológica.",
+      en: "Working alongside Lab Turing, the Lab coordinates the artificial intelligence track within FIT, connecting applied research, software engineering, and university projects with the local tech community.",
+    },
+    audience: {
+      es: "Estudiantes, docentes, desarrolladores y profesionales que asisten al Foro de Innovación Tecnológica en Universidad Galileo.",
+      en: "Students, faculty, developers, and practitioners attending the Technological Innovation Forum at Universidad Galileo.",
+    },
+    topics: [
+      { es: "Inteligencia artificial aplicada y agentes", en: "Applied artificial intelligence and agents" },
+      { es: "Modelos de pesos abiertos e ingeniería de software", en: "Open-weight models and software engineering" },
+      { es: "Demostraciones de proyectos universitarios", en: "University project demonstrations" },
+    ],
   },
   {
     id: "google-io",

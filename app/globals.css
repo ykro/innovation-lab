@@ -34,6 +34,10 @@ html {
   scroll-padding-top: 6rem;
 }
 
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
 summary {
   cursor: pointer;
 }

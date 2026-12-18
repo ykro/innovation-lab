@@ -4,6 +4,7 @@
     "primary": "Main navigation",
     "menu": "Menu",
     "projects": "Projects",
+    "research": "Research",
     "workLines": "Work areas",
     "aiPolicy": "AI Policy",
     "team": "Team",
@@ -16,7 +17,7 @@
     "experiment": "Experiment",
     "title": "Innovation Lab",
     "catalogTitle": "Projects",
-    "subtitle": "Applied research and prototypes in robotics, electronics, software, and artificial intelligence built by our team of researchers, makers, and student volunteers.",
+    "subtitle": "Since 2012 we have built working AI, robotics, and software prototypes at Universidad Galileo, backed by 50+ open projects, arXiv and Zenodo preprints, and flagship community events.",
     "catalogCta": "Explore projects",
     "viewProject": "View project",
     "area": "Work area",
@@ -57,6 +58,12 @@
     "searchPlaceholder": "Name, team member, topic, or technology",
     "filtered": "Results updated."
   },
+  "researchHome": {
+    "title": "Applied research",
+    "subtitle": "We publish reproducible studies on open-weight model interpretability, low-resource languages, and cloud engineering education.",
+    "cta": "Explore research and preprints",
+    "artifactsLabel": "Open publications and repositories"
+  },
   "workLines": {
     "title": "Active work areas",
     "exploreLine": "View projects in this area",
@@ -65,11 +72,19 @@
   },
   "team": {
     "title": "Team",
+    "filterLabel": "Filter team members",
+    "tabCore": "Core team",
+    "tabVolunteers": "Volunteers",
+    "tabAll": "All",
     "profile": "View profile & projects",
     "projects": "Lab projects"
   },
   "events": {
     "title": "Flagship events",
+    "communityNote": "We host annual editions with typical attendance around 200 people and international speakers at every event, co-organize the FIT AI Track with Lab Turing, and welcome local tech communities as part of university outreach.",
+    "contentTitle": "Content production and outreach",
+    "contentDescription": "Our team produces audiovisual and graphic materials to promote university events, degree programs, projects, and academic initiatives across our social channels.",
+    "contentChannelsLabel": "Lab social channels",
     "details": "View event",
     "editions": "Editions",
     "editionLink": "return to Main Events on the home page",
@@ -108,11 +123,32 @@
   "social": {
     "title": "Collaborate with the Lab",
     "description": "If you have a research question, a technical problem, or an idea for a prototype, email us to explore how we can work together.",
+    "directEmail": "Direct email:",
     "links": "Social media and repositories",
     "githubLab": "Lab GitHub",
     "action": "Propose a collaboration",
     "volunteer": "Apply for volunteering",
-    "volunteerSubject": "Volunteer Application — Innovation Lab"
+    "volunteerSubject": "Volunteer Application — Innovation Lab",
+    "paths": {
+      "industry": {
+        "title": "Industry and partners",
+        "description": "Exploratory AI prototypes, technical architecture validation, and joint participation in faculty events.",
+        "cta": "Inquire about industry collaboration",
+        "subject": "Industry Collaboration — Innovation Lab"
+      },
+      "schools": {
+        "title": "Schools and campus visits",
+        "description": "Live robotics and AI demonstrations plus hands-on STEM workshops for high school students.",
+        "cta": "Request a demo or visit",
+        "subject": "School Demo or Visit — Innovation Lab"
+      },
+      "research": {
+        "title": "Research and academia",
+        "description": "Joint studies on open-weight models, computing education, and collaboration with partner labs.",
+        "cta": "Propose a research collaboration",
+        "subject": "Research Collaboration — Innovation Lab"
+      }
+    }
   },
   "footer": {
     "affiliation": "Faculty of Systems Engineering, Informatics, and Computer Science (FISICC)"

@@ -7,6 +7,7 @@ import LanguageToggle from "./LanguageToggle";
 
 const navItems = [
   { key: "projects", href: "/proyectos" },
+  { key: "research", href: "/research" },
   { key: "workLines", href: "/#lineas" },
   { key: "aiPolicy", href: "/politica-ia" },
   { key: "team", href: "/#equipo" },

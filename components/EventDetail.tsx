@@ -57,14 +57,16 @@ export default function EventDetail({ event }: { event: LabEvent }) {
         </section>
       </div>
 
-      <section aria-labelledby="event-coverage-title" className="mt-12 border-t border-line pt-8">
-        <h2 id="event-coverage-title" className="text-2xl font-semibold text-navy">{t("events.coverage")}</h2>
-        <h3 className="mt-4 text-lg font-semibold text-navy">{event.coverage.title[locale]} · {event.coverage.year}</h3>
-        <p className="mt-3 max-w-[65ch] leading-relaxed">{event.coverage.summary[locale]}</p>
-        <a href={event.coverage.url} className="text-link mt-3 inline-flex min-h-11 items-center">
-          {t("events.readCoverage")}
-        </a>
-      </section>
+      {event.coverage && (
+        <section aria-labelledby="event-coverage-title" className="mt-12 border-t border-line pt-8">
+          <h2 id="event-coverage-title" className="text-2xl font-semibold text-navy">{t("events.coverage")}</h2>
+          <h3 className="mt-4 text-lg font-semibold text-navy">{event.coverage.title[locale]} · {event.coverage.year}</h3>
+          <p className="mt-3 max-w-[65ch] leading-relaxed">{event.coverage.summary[locale]}</p>
+          <a href={event.coverage.url} className="text-link mt-3 inline-flex min-h-11 items-center">
+            {t("events.readCoverage")}
+          </a>
+        </section>
+      )}
     </main>
   );
 }

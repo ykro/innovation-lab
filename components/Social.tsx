@@ -18,6 +18,30 @@ const socialLinks = [
 export default function Social() {
   const { t } = useI18n();
 
+  const collaborationPaths = [
+    {
+      id: "industry",
+      title: t("social.paths.industry.title"),
+      description: t("social.paths.industry.description"),
+      cta: t("social.paths.industry.cta"),
+      subject: t("social.paths.industry.subject"),
+    },
+    {
+      id: "schools",
+      title: t("social.paths.schools.title"),
+      description: t("social.paths.schools.description"),
+      cta: t("social.paths.schools.cta"),
+      subject: t("social.paths.schools.subject"),
+    },
+    {
+      id: "research",
+      title: t("social.paths.research.title"),
+      description: t("social.paths.research.description"),
+      cta: t("social.paths.research.cta"),
+      subject: t("social.paths.research.subject"),
+    },
+  ];
+
   return (
     <section
       id="contacto"
@@ -25,12 +49,23 @@ export default function Social() {
       className="border-b border-line bg-sand"
     >
       <div className="shell py-10 sm:py-14">
-        <div>
-          <h2 id="contact-title" className="section-title">
-            {t("social.title")}
-          </h2>
-          <p className="intro mt-4">{t("social.description")}</p>
-          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
+        <div className="flex flex-wrap items-end justify-between gap-x-7 gap-y-4">
+          <div className="max-w-[45rem]">
+            <h2 id="contact-title" className="section-title">
+              {t("social.title")}
+            </h2>
+            <p className="intro mt-4">{t("social.description")}</p>
+            <p className="mt-2 text-sm text-muted">
+              {t("social.directEmail")}{" "}
+              <a
+                href="mailto:innovationlab@galileo.edu"
+                className="text-link font-semibold text-navy"
+              >
+                innovationlab@galileo.edu
+              </a>
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <a
               href="mailto:innovationlab@galileo.edu"
               className="action action-primary"
@@ -45,9 +80,27 @@ export default function Social() {
             </Link>
           </div>
         </div>
+
+        <ul className="mt-8 grid gap-x-8 gap-y-6 md:grid-cols-3">
+          {collaborationPaths.map((path) => (
+            <li key={path.id} className="flex flex-col border-t border-line pt-5">
+              <h3 className="text-lg font-semibold text-navy">{path.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink">
+                {path.description}
+              </p>
+              <a
+                href={`mailto:innovationlab@galileo.edu?subject=${encodeURIComponent(path.subject)}`}
+                className="text-link mt-auto inline-flex min-h-11 items-center pt-2 text-sm"
+              >
+                {path.cta}
+              </a>
+            </li>
+          ))}
+        </ul>
+
         <nav
           aria-label={t("social.links")}
-          className="mt-4 border-t border-line pt-2 text-sm"
+          className="mt-6 border-t border-line pt-2 text-sm"
         >
           <ul className="flex flex-wrap gap-x-5">
             {socialLinks.map(({ name, url }) => (

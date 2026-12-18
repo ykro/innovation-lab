@@ -37,18 +37,12 @@ export interface Project {
 
 export const featuredProjectIds = [
   "rosorin-physical-ai",
-  "hexacoptero-fy690s",
-  "hexapodo-arana",
-  "gearbox",
-  "mini-pupper-gemini-live",
-  "brazo-mirobot",
-  "mano-robotica",
-  "monolyto",
   "tzij-kiche-gemma",
+  "split-brain-suite",
+  "escudo-agentic-web",
   "preconsulta-medica-ai",
   "estados-de-cuenta-gt",
-  "finanzas-ingresos-variables",
-  "split-brain-suite",
+  "mini-pupper-gemini-live",
 ];
 
 export const projects: Project[] = [
