@@ -5,10 +5,15 @@ import { useI18n } from "@/lib/i18n";
 import { team } from "@/data/team";
 import TeamCard from "./TeamCard";
 
-type TeamFilter = "core" | "volunteers" | "all";
+type TeamFilter = "core" | "volunteers" | "volunteers_2026";
 
-const coreTeam = team.filter((member) => member.modality !== "volunteer");
+const coreTeam = team.filter(
+  (member) => member.modality === "full_time" || member.modality === "part_time"
+);
 const volunteerTeam = team.filter((member) => member.modality === "volunteer");
+const volunteers2026Team = team.filter(
+  (member) => member.modality === "volunteer_2026"
+);
 
 export default function Team() {
   const { t } = useI18n();
@@ -19,7 +24,7 @@ export default function Team() {
       ? coreTeam
       : filter === "volunteers"
         ? volunteerTeam
-        : team;
+        : volunteers2026Team;
 
   const tabs: { id: TeamFilter; label: string; count: number }[] = [
     { id: "core", label: t("team.tabCore"), count: coreTeam.length },
@@ -28,7 +33,11 @@ export default function Team() {
       label: t("team.tabVolunteers"),
       count: volunteerTeam.length,
     },
-    { id: "all", label: t("team.tabAll"), count: team.length },
+    {
+      id: "volunteers_2026",
+      label: t("team.tabVolunteers2026"),
+      count: volunteers2026Team.length,
+    },
   ];
 
   return (

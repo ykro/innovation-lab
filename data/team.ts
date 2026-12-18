@@ -12,7 +12,7 @@ export interface TeamMember {
   shortName?: string;
   role: "director" | "assistant";
   cell: TeamCell;
-  modality: "full_time" | "part_time" | "volunteer";
+  modality: "full_time" | "part_time" | "volunteer" | "volunteer_2026";
   title: { es: string; en: string };
   photo?: string;
   bio?: { es: string; en: string };
@@ -204,10 +204,10 @@ export const team: TeamMember[] = [
     name: "Christian Martínez",
     role: "assistant",
     cell: "volunteer",
-    modality: "volunteer",
+    modality: "volunteer_2026",
     title: {
-      es: "Voluntario · Gestión de proyectos y programas",
-      en: "Volunteer · Project and program management",
+      es: "Voluntario 2026 · Gestión de proyectos y programas",
+      en: "2026 Volunteer · Project and program management",
     },
     photo: "/images/staff/christian-martinez.png",
     bio: {
@@ -240,10 +240,10 @@ export const team: TeamMember[] = [
     shortName: "Iván Rojas",
     role: "assistant",
     cell: "volunteer",
-    modality: "volunteer",
+    modality: "volunteer_2026",
     title: {
-      es: "Voluntario Maker · Mecánica y prototipado",
-      en: "Maker Volunteer · Mechanics and prototyping",
+      es: "Voluntario 2026 · Maker, mecánica y prototipado",
+      en: "2026 Volunteer · Maker, mechanics, and prototyping",
     },
     photo: "/images/staff/ivan-rojas.png",
     bio: {
@@ -257,10 +257,10 @@ export const team: TeamMember[] = [
     name: "Gerardo Vázquez",
     role: "assistant",
     cell: "volunteer",
-    modality: "volunteer",
+    modality: "volunteer_2026",
     title: {
-      es: "Voluntario Maker · Impresión 3D",
-      en: "Maker Volunteer · 3D printing",
+      es: "Voluntario 2026 · Maker e impresión 3D",
+      en: "2026 Volunteer · Maker and 3D printing",
     },
     bio: {
       es: "Ingeniero en Mecatrónica encargado principal de la impresión 3D y manufactura aditiva del laboratorio, fabricando chasis, actuadores y piezas estructurales para los prototipos.",
@@ -295,6 +295,21 @@ export const team: TeamMember[] = [
     bio: {
       es: "Auxiliar de cátedra e integrante voluntario del laboratorio enfocado en el diseño y construcción de aplicaciones web modernas.",
       en: "Teaching assistant and Lab volunteer focused on designing and building modern web applications.",
+    },
+  },
+  {
+    id: "pablo-reyes",
+    name: "Pablo Reyes",
+    role: "assistant",
+    cell: "volunteer",
+    modality: "volunteer",
+    title: {
+      es: "Voluntario · Software asistido por IA",
+      en: "Volunteer · AI-assisted software",
+    },
+    bio: {
+      es: "Integrante voluntario del laboratorio enfocado en el desarrollo de software asistido por inteligencia artificial.",
+      en: "Lab volunteer focused on AI-assisted software development.",
     },
   },
 ];
